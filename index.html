@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HubSpot Onboarding Services</title>
+<style>
+:root {
+  --blue: #2E6B8A;
+  --teal: #1A8A8A;
+  --navy: #2C3E50;
+  --orange: #E8913A;
+  --green: #2AAA8A;
+  --charcoal: #2D2D2D;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f9fafb; color: var(--charcoal); }
+
+.header { background: var(--navy); color: white; padding: 24px; text-align: center; }
+.header h1 { font-size: 24px; margin-bottom: 4px; }
+.header p { opacity: 0.8; font-size: 14px; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+/* Hub Selection */
+.card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; padding: 16px; margin-bottom: 20px; }
+.card-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 12px; }
+.card-title svg { width: 18px; height: 18px; }
+.badge { margin-left: auto; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 20px; background: var(--green); color: white; }
+
+.hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.hub-btn { padding: 12px; border-radius: 8px; border: 2px solid #e5e7eb; background: white; cursor: pointer; text-align: left; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
+.hub-btn:hover { border-color: #cbd5e1; }
+.hub-btn.selected { border-color: var(--teal); background: rgba(26,138,138,0.08); }
+.hub-btn.selected.marketing { border-color: var(--orange); background: rgba(232,145,58,0.08); }
+.hub-btn.selected.sales { border-color: var(--green); background: rgba(42,170,138,0.08); }
+.hub-btn.selected.service { border-color: var(--teal); background: rgba(26,138,138,0.08); }
+.hub-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; }
+.hub-icon.marketing { background: var(--orange); }
+.hub-icon.sales { background: var(--green); }
+.hub-icon.service { background: var(--teal); }
+.hub-info { flex: 1; }
+.hub-name { font-weight: 600; font-size: 14px; }
+.hub-price { font-size: 12px; color: #6b7280; }
+.hub-check { width: 18px; height: 18px; color: var(--teal); display: none; }
+.hub-btn.selected .hub-check { display: block; }
+
+/* Tier & Pricing Row */
+.tier-pricing-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+.tier-label { font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 8px; text-transform: uppercase; }
+.tier-toggle { display: flex; gap: 8px; }
+.tier-btn { flex: 1; padding: 12px 16px; border-radius: 8px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; background: #f3f4f6; color: var(--charcoal); }
+.tier-btn.active-pro { background: var(--teal); color: white; }
+.tier-btn.active-ent { background: var(--navy); color: white; }
+
+.pricing-summary { text-align: center; }
+.original-price { font-size: 14px; color: #9ca3af; text-decoration: line-through; }
+.total-price { font-size: 28px; font-weight: 700; color: var(--navy); }
+.price-note { font-size: 12px; color: #6b7280; }
+
+/* Hub Tabs */
+.hub-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.hub-tab { padding: 8px 16px; border-radius: 8px; border: none; font-weight: 500; font-size: 14px; cursor: pointer; background: #f3f4f6; color: var(--charcoal); transition: all 0.2s; }
+.hub-tab.active { color: white; }
+.hub-tab.active.marketing { background: var(--orange); }
+.hub-tab.active.sales { background: var(--green); }
+.hub-tab.active.service { background: var(--teal); }
+
+/* Features Table */
+.features-card { overflow: hidden; }
+.features-header { padding: 12px 16px; color: white; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.features-header.marketing { background: var(--orange); }
+.features-header.sales { background: var(--green); }
+.features-header.service { background: var(--teal); }
+.features-header svg { width: 20px; height: 20px; }
+
+.table-header { display: grid; grid-template-columns: 8fr 2fr 2fr; background: #fafafa; border-bottom: 1px solid #e5e7eb; font-size: 12px; font-weight: 600; }
+.table-header > div { padding: 10px 12px; }
+.table-header .col-pro { text-align: center; color: var(--teal); }
+.table-header .col-ent { text-align: center; color: var(--navy); }
+
+.section-header { padding: 8px 12px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; font-size: 12px; font-weight: 600; color: #6b7280; }
+
+.feature-row { display: grid; grid-template-columns: 8fr 2fr 2fr; border-bottom: 1px solid #f3f4f6; font-size: 14px; }
+.feature-row:last-child { border-bottom: none; }
+.feature-row.ent-only { background: rgba(44,62,80,0.03); }
+.feature-row > div { padding: 10px 12px; }
+.feature-row .col-check { display: flex; justify-content: center; align-items: center; }
+.check-icon { width: 16px; height: 16px; color: var(--teal); }
+.check-icon.navy { color: var(--navy); }
+.x-icon { width: 16px; height: 16px; color: #d1d5db; }
+
+/* Footer */
+.note { font-size: 12px; color: #6b7280; font-style: italic; margin-top: 16px; }
+
+.time-savings { display: flex; align-items: center; gap: 16px; margin-top: 20px; padding: 20px; background: var(--orange); color: white; }
+.time-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.time-icon svg { width: 26px; height: 26px; color: white; }
+.time-info h4 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.time-info p { font-size: 15px; opacity: 0.95; }
+
+.cta { text-align: center; margin-top: 24px; }
+.cta-btn { background: var(--navy); color: white; border: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s; }
+.cta-btn:hover { opacity: 0.9; }
+.cta-note { font-size: 12px; color: #6b7280; margin-top: 8px; }
+.cta-note a { color: var(--teal); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .hub-grid { grid-template-columns: 1fr; }
+  .tier-pricing-row { grid-template-columns: 1fr; }
+  .feature-row, .table-header { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>HubSpot Onboarding Services</h1>
+  <p>Expert implementation by certified HubSpot specialists</p>
+</div>
+
+<div class="container">
+  <!-- Hub Selection -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      Select Your Hubs
+      <span class="badge" id="discount-badge" style="display:none;">0% Bundle Discount</span>
+    </div>
+    <div class="hub-grid">
+      <button class="hub-btn marketing" data-hub="marketing" onclick="toggleHub('marketing')">
+        <div class="hub-icon marketing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="hub-info">
+          <div class="hub-name">Marketing Hub</div>
+          <div class="hub-price">$2,900 – $6,500</div>
+        </div>
+        <svg class="hub-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+      <button class="hub-btn sales" data-hub="sales" onclick="toggleHub('sales')">
+        <div class="hub-icon sales">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="hub-info">
+          <div class="hub-name">Sales Hub</div>
+          <div class="hub-price">$1,500 – $3,500</div>
+        </div>
+        <svg class="hub-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+      <button class="hub-btn service selected" data-hub="service" onclick="toggleHub('service')">
+        <div class="hub-icon service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <div class="hub-info">
+          <div class="hub-name">Service Hub</div>
+          <div class="hub-price">$1,500 – $3,000</div>
+        </div>
+        <svg class="hub-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tier & Pricing -->
+  <div class="tier-pricing-row">
+    <div class="card">
+      <div class="tier-label">Select Tier</div>
+      <div class="tier-toggle">
+        <button class="tier-btn active-pro" id="btn-pro" onclick="setTier('pro')">Professional</button>
+        <button class="tier-btn" id="btn-ent" onclick="setTier('ent')">Enterprise</button>
+      </div>
+    </div>
+    <div class="card pricing-summary">
+      <div class="tier-label">Total Investment</div>
+      <div class="original-price" id="original-price"></div>
+      <div class="total-price" id="total-price">$1,500</div>
+      <div class="price-note">one-time fee</div>
+    </div>
+  </div>
+
+  <!-- Hub Tabs -->
+  <div class="hub-tabs" id="hub-tabs"></div>
+
+  <!-- Features Table -->
+  <div class="card features-card">
+    <div class="features-header service" id="features-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      <span id="features-title">Service Hub – What's Included</span>
+    </div>
+    <div class="table-header">
+      <div>Feature</div>
+      <div class="col-pro">Pro</div>
+      <div class="col-ent">Ent</div>
+    </div>
+    <div id="features-body"></div>
+  </div>
+
+  <p class="note">*One .csv import round included. Additional data strategy, cleaning, or manipulation may incur additional fees.</p>
+
+  <!-- Time Savings -->
+  <div class="card time-savings">
+    <div class="time-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <div class="time-info">
+      <h4>Save 80% of your time</h4>
+      <p>DIY setup takes 35+ hours per hub. With us, you'll only spend 5-6 hours <strong>of your time</strong> for reviews and approvals.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <button class="cta-btn" id="cta-btn">Get Started – $1,500</button>
+    <p class="cta-note">Questions? <a>Schedule a consultation</a></p>
+  </div>
+</div>
+
+<script>
+const hubs = {
+  marketing: {
+    name: 'Marketing Hub',
+    color: '#E8913A',
+    proPricing: 2900,
+    entPricing: 6500,
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+    sections: [
+      { title: 'Project & Setup', features: [
+        { name: 'Project planning and management', pro: true, ent: true },
+        { name: 'Initial kick off / discovery call', pro: true, ent: true },
+        { name: 'Users & teams setup (permissions, presets, paid seats)', pro: true, ent: true },
+        { name: 'HubSpot tracking code, domains & browser plugin', pro: true, ent: true },
+        { name: 'Branding settings (logo, fonts, colors)', pro: true, ent: true },
+        { name: 'Security, GDPR compliance & privacy features', pro: true, ent: true },
+        { name: 'App Marketplace integrations (select partners)', pro: true, ent: true },
+      ]},
+      { title: 'Data & CRM', features: [
+        { name: 'Import standard object data (1 .csv file)*', pro: true, ent: true },
+        { name: 'Custom properties (up to 10)', pro: true, ent: true },
+        { name: 'Data upload template & sample test', pro: true, ent: true },
+      ]},
+      { title: 'Marketing Tools', features: [
+        { name: 'Marketing email templates with forms & CTAs', pro: true, ent: true },
+        { name: 'Live chat, conversation channels & routing', pro: true, ent: true },
+        { name: 'Facebook Messenger & WhatsApp integration', pro: true, ent: true },
+        { name: 'Social channels, analytics & ads integration', pro: true, ent: true },
+        { name: 'Email footer & subscription preferences', pro: true, ent: true },
+        { name: 'Built-in email subscription types', pro: false, ent: true },
+        { name: 'Lead scoring strategy (up to 20 criteria)', pro: false, ent: true },
+        { name: 'Asset migration (up to 5 pop-ups or forms)', pro: false, ent: true },
+        { name: 'List segmentation (up to 5 active/static lists)', pro: false, ent: true },
+      ]},
+      { title: 'Reporting & Support', features: [
+        { name: '3 Marketing dashboards (Lead Gen, Channel, Web Analytics)', pro: true, ent: true },
+        { name: 'Custom marketing reports (up to 3)', pro: false, ent: true },
+        { name: 'Go-live support with 1 hour training', pro: true, ent: true },
+        { name: 'Lifetime care', pro: true, ent: true },
+      ]}
+    ]
+  },
+  sales: {
+    name: 'Sales Hub',
+    color: '#2AAA8A',
+    proPricing: 1500,
+    entPricing: 3500,
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+    sections: [
+      { title: 'Setup & Configuration', features: [
+        { name: 'Kickoff call', pro: true, ent: true },
+        { name: 'Account defaults & general settings', pro: true, ent: true },
+        { name: 'Users & teams (permissions, presets)', pro: true, ent: true },
+        { name: 'HubSpot tracking code, domains & plugin', pro: true, ent: true },
+        { name: 'Security, GDPR compliance & privacy features', pro: true, ent: true },
+        { name: 'CRM preset & default functions', pro: true, ent: true },
+      ]},
+      { title: 'Data & CRM', features: [
+        { name: 'Import standard object data (1 .csv round)*', pro: true, ent: true },
+        { name: 'Data upload template & sample test', pro: true, ent: true },
+        { name: 'Custom properties (up to 10)', pro: true, ent: true },
+      ]},
+      { title: 'Sales Tools', features: [
+        { name: 'Sales enablement preset & default functions', pro: true, ent: true },
+        { name: 'Live chat & conversation routing', pro: true, ent: true },
+        { name: 'Deal pipelines (2) & stages setup', pro: true, ent: true },
+        { name: 'Meetings tool & email tracking (Gmail/Outlook)', pro: true, ent: true },
+        { name: 'Sales territory, ownership & lead routing', pro: false, ent: true },
+        { name: 'Sales email templates (up to 3)', pro: false, ent: true },
+        { name: 'Sales sequences (1 five-part sequence)', pro: false, ent: true },
+        { name: 'Sales snippets (up to 3)', pro: false, ent: true },
+      ]},
+      { title: 'Reporting & Support', features: [
+        { name: '3 Sales dashboards (Opportunity, Manager, Rep)', pro: true, ent: true },
+        { name: 'Custom sales reports (up to 3)', pro: false, ent: true },
+        { name: 'Project wrap-up call', pro: true, ent: true },
+        { name: '1 hour training', pro: true, ent: true },
+        { name: 'Lifetime support', pro: true, ent: true },
+      ]}
+    ]
+  },
+  service: {
+    name: 'Service Hub',
+    color: '#1A8A8A',
+    proPricing: 1500,
+    entPricing: 3000,
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+    sections: [
+      { title: 'Setup & Configuration', features: [
+        { name: 'Kick off / alignment call', pro: true, ent: true },
+        { name: 'Account defaults & general settings', pro: true, ent: true },
+        { name: 'Users & teams (permissions, presets)', pro: true, ent: true },
+        { name: 'HubSpot tracking code, domains & plugin', pro: true, ent: true },
+        { name: 'Security, GDPR & privacy settings', pro: true, ent: true },
+        { name: 'CRM preset & default functions', pro: true, ent: true },
+      ]},
+      { title: 'Data & Integration', features: [
+        { name: 'Import standard object data (1 .csv round)*', pro: true, ent: true },
+        { name: 'Custom properties (up to 10)', pro: true, ent: true },
+        { name: 'App Marketplace integrations', pro: true, ent: true },
+      ]},
+      { title: 'Service Tools', features: [
+        { name: 'Ticket pipelines & statuses', pro: true, ent: true },
+        { name: 'Connect team inbox (conversations)', pro: true, ent: true },
+        { name: 'Customer Success territory & routing', pro: false, ent: true },
+        { name: 'Customer Success presets & defaults', pro: false, ent: true },
+        { name: 'Surveys setup (up to 3)', pro: false, ent: true },
+        { name: 'At-risk score system (green/yellow/red)', pro: false, ent: true },
+        { name: 'Service snippets (up to 3)', pro: false, ent: true },
+        { name: 'Service sequence (1)', pro: false, ent: true },
+        { name: 'Support form & ticket pipeline connection', pro: false, ent: true },
+      ]},
+      { title: 'Reporting & Support', features: [
+        { name: 'Service dashboards (Overview, Team Performance)', pro: true, ent: true },
+        { name: 'Custom service reports (up to 3)', pro: false, ent: true },
+        { name: 'Project wrap-up call', pro: true, ent: true },
+        { name: '1 hour training', pro: true, ent: true },
+        { name: 'Lifetime support', pro: true, ent: true },
+      ]}
+    ]
+  }
+};
+
+let selectedHubs = ['service'];
+let tier = 'pro';
+let activeHub = 'service';
+
+function toggleHub(hub) {
+  const idx = selectedHubs.indexOf(hub);
+  if (idx > -1) {
+    if (selectedHubs.length > 1) {
+      selectedHubs.splice(idx, 1);
+      if (activeHub === hub) activeHub = selectedHubs[0];
+    }
+  } else {
+    selectedHubs.push(hub);
+  }
+  render();
+}
+
+function setTier(t) {
+  tier = t;
+  render();
+}
+
+function setActiveHub(hub) {
+  activeHub = hub;
+  render();
+}
+
+function calculateTotal() {
+  let total = selectedHubs.reduce((sum, hub) => sum + (tier === 'pro' ? hubs[hub].proPricing : hubs[hub].entPricing), 0);
+  if (selectedHubs.length === 2) total *= 0.9;
+  if (selectedHubs.length === 3) total *= 0.85;
+  return Math.round(total);
+}
+
+function getOriginalTotal() {
+  return selectedHubs.reduce((sum, hub) => sum + (tier === 'pro' ? hubs[hub].proPricing : hubs[hub].entPricing), 0);
+}
+
+function render() {
+  // Hub buttons
+  document.querySelectorAll('.hub-btn').forEach(btn => {
+    const hub = btn.dataset.hub;
+    btn.classList.toggle('selected', selectedHubs.includes(hub));
+  });
+
+  // Discount badge
+  const discount = selectedHubs.length === 2 ? 10 : selectedHubs.length === 3 ? 15 : 0;
+  const badge = document.getElementById('discount-badge');
+  badge.style.display = discount > 0 ? 'block' : 'none';
+  badge.textContent = `${discount}% Bundle Discount`;
+
+  // Tier buttons
+  document.getElementById('btn-pro').className = 'tier-btn' + (tier === 'pro' ? ' active-pro' : '');
+  document.getElementById('btn-ent').className = 'tier-btn' + (tier === 'ent' ? ' active-ent' : '');
+
+  // Pricing
+  const original = getOriginalTotal();
+  const total = calculateTotal();
+  document.getElementById('original-price').textContent = discount > 0 ? `$${original.toLocaleString()}` : '';
+  document.getElementById('total-price').textContent = `$${total.toLocaleString()}`;
+
+  // Hub tabs
+  const tabsContainer = document.getElementById('hub-tabs');
+  if (selectedHubs.length > 1) {
+    tabsContainer.innerHTML = selectedHubs.map(hub => 
+      `<button class="hub-tab ${hub} ${activeHub === hub ? 'active' : ''}" onclick="setActiveHub('${hub}')">${hubs[hub].name}</button>`
+    ).join('');
+    tabsContainer.style.display = 'flex';
+  } else {
+    tabsContainer.style.display = 'none';
+  }
+
+  // Features header
+  const header = document.getElementById('features-header');
+  header.className = `features-header ${activeHub}`;
+  header.innerHTML = `${hubs[activeHub].icon}<span>${hubs[activeHub].name} – What's Included</span>`;
+
+  // Features body
+  const body = document.getElementById('features-body');
+  let html = '';
+  hubs[activeHub].sections.forEach(section => {
+    html += `<div class="section-header">${section.title}</div>`;
+    section.features.forEach(f => {
+      const entOnly = !f.pro && f.ent ? ' ent-only' : '';
+      const checkPro = f.pro ? '<svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="x-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      const checkEnt = f.ent ? '<svg class="check-icon navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="x-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      html += `<div class="feature-row${entOnly}"><div>${f.name}</div><div class="col-check">${checkPro}</div><div class="col-check">${checkEnt}</div></div>`;
+    });
+  });
+  body.innerHTML = html;
+
+  // CTA
+  document.getElementById('cta-btn').textContent = `Get Started – $${total.toLocaleString()}`;
+}
+
+render();
+</script>
+
+</body>
+</html>
